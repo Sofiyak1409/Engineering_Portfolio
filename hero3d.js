@@ -131,7 +131,8 @@
   }
 
   const white = 0xfffdf6, navy = 0x12305b, dark = 0x202a38;
-  const yellow = 0xffc72c, wood = 0xc99555, skin = 0xd9a17b, hair = 0x3b291f;
+  const yellow = 0xffc72c, wood = 0xc99555, skin = 0xd9a17b, hair = 0x2b211f;
+  const shirt = 0xf3f1e8, headphone = 0xedc4c2;
 
   // Rug.
   const rug = group(-0.15, 0, 0.65);
@@ -245,7 +246,7 @@
   // Chair.
   const chair = group(0,0,.75);
   box(1.05,.16,.95,white,0,.98,0,chair,.08);
-  box(1.05,1.12,.17,white,0,1.65,.48,chair,.08);
+  box(1.05,.56,.17,white,0,1.33,.48,chair,.08);
   const metal = 0x777d83;
   [-1,1].forEach(side => {
     limb([side*.43,.98,-.35],[side*.43,.18,-.35],.035,metal,chair);
@@ -255,25 +256,109 @@
 
   // Sofiya, seated at the desk.
   const person = group(0,0,.55);
-  box(.72,.88,.43,yellow,0,1.65,0,person,.2);
+  box(.72,.88,.43,shirt,0,1.65,0,person,.2);
   sphere(.17,skin,0,2.12,0,person);
+  [-1,1].forEach(side => {
+    const collar = new T.Shape();
+    collar.moveTo(0,0);
+    collar.lineTo(side*.19,.04);
+    collar.lineTo(side*.13,-.17);
+    collar.closePath();
+    add(new T.ExtrudeGeometry(collar,{depth:.025,bevelEnabled:true,bevelSize:.015,bevelThickness:.01,bevelSegments:2}),0xfffdf5,side*.015,2.10,-.235,person);
+  });
   const head = group(0,2.62,-.02,person);
   sphere(.57,skin,0,0,-.04,head,1,1.04,.94);
-  sphere(.59,hair,0,.07,.08,head,1,1.02,.91);
-  sphere(.25,hair,0,.57,.17,head);
-  sphere(.12,skin,-.56,-.03,-.02,head,.65,1,.8);
-  sphere(.12,skin,.56,-.03,-.02,head,.65,1,.8);
+
+  // Continuous long hair, with a side-swept hairline above the face.
+  const hairTexture = canvasTexture(1024,256,(c,w,h)=>{
+    c.fillStyle='#2b211f';c.fillRect(0,0,w,h);
+    for(let i=0;i<160;i++){
+      const x=i/160*w;
+      c.strokeStyle=i%3===0?'rgba(91,65,53,.30)':'rgba(12,9,8,.22)';
+      c.lineWidth=i%4===0?3:1.5;
+      c.beginPath();c.moveTo(x,0);
+      c.bezierCurveTo(x+4,h*.3,x-4,h*.7,x+2,h);
+      c.stroke();
+    }
+  });
+  const hairMaterial=new T.MeshStandardMaterial({map:hairTexture,roughness:.62,side:T.DoubleSide});
+  function smooth(a,b,x){const t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t);}
+  {
+    const rows=72,cols=128,positions=[],uvs=[],indices=[];
+    for(let i=0;i<=rows;i++){
+      for(let j=0;j<=cols;j++){
+        const a=-Math.PI+j/cols*Math.PI*2;
+        const face=smooth(1.65,2.65,Math.abs(a));
+        // Asymmetric forehead line creates a side part.
+        const forehead=1.12+.13*Math.sin(a);
+        const frontEnd=forehead/(Math.PI/2)*.5;
+        const end=1+(frontEnd-1)*face;
+        const u=(i/rows)*end;
+        let x,y,z;
+        if(u<=.5){
+          const phi=u/.5*Math.PI/2;
+          x=.625*Math.sin(phi)*Math.sin(a);
+          y=.06+.625*Math.cos(phi);
+          z=-.005+.595*Math.sin(phi)*Math.cos(a);
+        }else{
+          const p=(u-.5)/.5;
+          const rx=.625+.045*Math.sin(Math.PI*p)-.055*p*p;
+          const rz=.595-.12*p;
+          y=.06-.88*p+Math.pow(p,4)*.035*Math.cos(a*5);
+          x=rx*Math.sin(a);
+          z=-.005-.055*p*p+rz*Math.cos(a);
+        }
+        positions.push(x,y,z);
+        uvs.push(j/cols,1-i/rows);
+      }
+    }
+    for(let i=0;i<rows;i++)for(let j=0;j<cols;j++){
+      const a=i*(cols+1)+j,b=a+cols+1;
+      indices.push(a,b,a+1,b,b+1,a+1);
+    }
+    const g=new T.BufferGeometry();
+    g.setAttribute('position',new T.Float32BufferAttribute(positions,3));
+    g.setAttribute('uv',new T.Float32BufferAttribute(uvs,2));
+    g.setIndex(indices);g.computeVertexNormals();
+    add(g,hairMaterial,0,0,0,head);
+  }
+
+  function curveTube(points,radius,color,parent=head) {
+    const curve=new T.CatmullRomCurve3(points.map(p=>new T.Vector3(...p)));
+    return add(new T.TubeGeometry(curve,48,radius,8,false),color,0,0,0,parent);
+  }
+
+  // Pale pink over-ear headphones.
+  const band=add(new T.TorusGeometry(1,.065,12,64,Math.PI),headphone,0,.06,.02,head);
+  band.scale.set(.70,.68,1.25);
+  const innerBand=add(new T.TorusGeometry(1,.035,10,64,Math.PI),0x514744,0,.06,.02,head);
+  innerBand.scale.set(.65,.62,1.05);
+  [-1,1].forEach(side=>{
+    sphere(.25,0x8e7772,side*.59,-.02,.02,head,.34,1.12,.88);
+    sphere(.25,headphone,side*.67,-.02,.02,head,.43,1.16,.94);
+    sphere(.17,0xf8e9e3,side*.755,-.02,.02,head,.20,1.12,.88);
+    box(.07,.16,.10,0x77716d,side*.68,.25,.02,head,.025);
+  });
 
   // Face is on the side toward the monitors; subtle head movement reveals part of it.
   [-1,1].forEach(side => {
-    sphere(.045,dark,side*.19,.01,-.57,head,1,1.25,.5);
+    sphere(.105,0xfffaf0,side*.20,.015,-.535,head,1,1.22,.40);
+    sphere(.065,0x35231c,side*.20-.018,.015,-.574,head,.85,1.25,.35);
+    sphere(.035,0x171313,side*.20-.022,.015,-.596,head,.8,1.2,.25);
+    sphere(.016,0xffffff,side*.20-.035,.045,-.606,head);
+    const brow=sphere(.10,hair,side*.20,.19,-.535,head,1,.20,.25);
+    brow.rotation.z=side*-.10;
+    const cheek=sphere(.075,0xd99575,side*.31,-.16,-.46,head,1,.55,.12);
+    cheek.rotation.y=-side*.55;
   });
+  sphere(.06,skin,0,-.09,-.565,head,.8,1,.8);
+  curveTube([[-.12,-.25,-.515],[0,-.285,-.535],[.12,-.25,-.515]],.014,0x8c4e3d);
 
   const arms = [];
   [-1,1].forEach(side => {
     const a = group(side*.38,1.98,0,person);
-    limb([0,0,0],[side*.12,-.4,-.12],.14,yellow,a);
-    limb([side*.12,-.4,-.12],[side*.02,-.48,-.65],.1,skin,a);
+    limb([0,0,0],[side*.12,-.4,-.12],.14,shirt,a);
+    limb([side*.12,-.4,-.12],[side*.02,-.48,-.65],.11,shirt,a);
     sphere(.11,skin,side*.02,-.48,-.7,a);
     arms.push(a);
     limb([side*.2,1.2,0],[side*.25,1.08,-.65],.17,navy,person);
