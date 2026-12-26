@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EV Battery Health and Fault Monitor — Sofiya Kittur</title>
+<meta name="description" content="Machine learning project that detects anomalies in battery discharge data using Isolation Forest, ONNX Runtime and a four-state fault monitor.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Outfit:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../projects.css">
+</head>
+<body>
+<header class="case-nav">
+  <a href="../index.html#projects">← All projects</a>
+  <a href="../index.html" class="case-logo">Sofiya Kittur</a>
+  <a href="../index.html#contact">Contact</a>
+</header>
+
+<main class="case">
+  <section class="case-hero case-hero-single">
+    <div>
+      <p class="kicker">MACHINE LEARNING · 2026</p>
+      <h1>EV Battery Health and Fault Monitor</h1>
+      <p class="case-lead">A monitoring system that learns what healthy battery discharge cycles look like and flags unusual behavior as a battery ages. It combines machine learning with temperature and voltage checks, and displays the results in an interactive dashboard.</p>
+      <div class="case-actions">
+        <a class="btn btn-yellow" href="https://github.com/Sofiyak1409/AI-ML-Telemetry-Anomaly-Detector-" target="_blank" rel="noopener">View code on GitHub ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <dl class="highlights">
+    <div><dt>Discharge cycles</dt><dd>636</dd></div>
+    <div><dt>Battery cells</dt><dd>4</dd></div>
+    <div><dt>Features per cycle</dt><dd>10</dd></div>
+    <div><dt>Median inference</dt><dd>2.226 ms</dd></div>
+  </dl>
+
+  <section class="case-section">
+    <p class="kicker">01 — PIPELINE</p>
+    <h2>From battery data to fault alerts</h2>
+    <ol class="flow flow-5">
+      <li><strong>Load data</strong><span>NASA discharge cycles, processed with Pandas</span></li>
+      <li><strong>Build features</strong><span>Capacity, voltage, current, temperature and duration</span></li>
+      <li><strong>Detect anomalies</strong><span>Isolation Forest running in ONNX Runtime</span></li>
+      <li><strong>Assess faults</strong><span>Combine repeated anomalies with safety thresholds</span></li>
+      <li><strong>Show results</strong><span>FastAPI dashboard with charts and controls</span></li>
+    </ol>
+
+    <figure class="wide-figure">
+      <img src="../assets/battery-monitor/capacity.svg" alt="Line chart showing declining state of health over discharge cycles for four NASA battery cells" width="900" height="480">
+      <figcaption>State of health across the four cells in the NASA PCoE battery dataset.</figcaption>
+    </figure>
+  </section>
+
+  <section class="case-section">
+    <p class="kicker">02 — MODEL</p>
+    <h2>Learning the behavior of a healthy cell</h2>
+    <div class="two-col">
+      <div class="prose">
+        <p>I trained an Isolation Forest on 200 cycles where the battery's state of health was at least 90%. The model learns the normal range of behavior from these cycles, which means it can flag unusual cycles without needing a labeled set of every possible fault.</p>
+        <p>Each cycle is described by ten features: capacity, state of health, average and minimum voltage, average current, average and maximum temperature, temperature rise, discharge duration, and the change in capacity since the previous cycle.</p>
+        <p>I exported the trained preprocessing and model together to ONNX and measured inference time with ONNX Runtime on a CPU.</p>
+      </div>
+      <div class="spec-wrap">
+        <table class="specs">
+          <caption>Model specifications</caption>
+          <tbody>
+            <tr><th scope="row">Dataset</th><td>NASA PCoE lithium-ion 18650 cells: B0005, B0006, B0007 and B0018</td></tr>
+            <tr><th scope="row">Training data</th><td>200 of 636 cycles, with state of health ≥ 90%</td></tr>
+            <tr><th scope="row">Model</th><td>scikit-learn Isolation Forest, 200 trees, contamination 0.04</td></tr>
+            <tr><th scope="row">Preprocessing</th><td>StandardScaler</td></tr>
+            <tr><th scope="row">Inference</th><td>ONNX Runtime, CPU</td></tr>
+            <tr><th scope="row">Latency</th><td>2.226 ms median; 2.541 ms at the 95th percentile, over 200 runs on the demo CPU</td></tr>
+            <tr><th scope="row">Application</th><td>Python, FastAPI, HTML, CSS, JavaScript and Docker</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="case-section">
+    <p class="kicker">03 — FAULT LOGIC</p>
+    <h2>Separating a single spike from a persistent fault</h2>
+    <p class="section-intro">One unusual cycle raises a warning. The monitor escalates only when anomalies continue, reducing the chance that an isolated spike is treated as a serious fault.</p>
+    <ol class="states">
+      <li class="state-normal"><strong>Normal</strong><span>No active anomaly</span></li>
+      <li class="state-warning"><strong>Warning</strong><span>1 anomalous cycle</span></li>
+      <li class="state-derate"><strong>Derate</strong><span>3 consecutive anomalous cycles</span></li>
+      <li class="state-fault"><strong>Fault</strong><span>5 consecutive anomalous cycles</span></li>
+    </ol>
+    <div class="detail-grid two">
+      <article class="detail">
+        <h3>Temperature and voltage checks</h3>
+        <p>A maximum temperature of 43°C raises at least a warning, and 46°C raises the state to at least Derate. Two consecutive cycles at or above 50°C trigger a fault. A drop of 0.25 V or more in minimum voltage, compared with that cell's healthy median, also raises a warning.</p>
+      </article>
+      <article class="detail">
+        <h3>Keeping faults visible</h3>
+        <p>Once the monitor reaches Fault, it stays there until it is reset, even if the next cycle looks normal. Each cycle also records the reason for its current state.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="case-section" id="dashboard">
+    <p class="kicker">04 — DASHBOARD</p>
+    <h2>Exploring and simulating faults</h2>
+    <p class="section-intro">The dashboard lets you choose one of the four cells or upload a CSV file, then play or step through its discharge cycles. Sliders simulate rising temperature and falling voltage, and the charts update with each cycle.</p>
+    <div class="dashboard-grid">
+      <figure>
+        <a href="../assets/battery-monitor/dashboard.webp" target="_blank" rel="noopener"><img src="../assets/battery-monitor/dashboard.webp" alt="Battery dashboard showing cell B0005 reaching a fault state after consecutive anomalies" width="1600" height="1553" loading="lazy"></a>
+        <figcaption>Cell B0005: persistent anomalies lead to a latched fault.</figcaption>
+      </figure>
+      <figure>
+        <a href="../assets/battery-monitor/dashboard-thermal.webp" target="_blank" rel="noopener"><img src="../assets/battery-monitor/dashboard-thermal.webp" alt="Battery dashboard showing a fault after a simulated 12 degree temperature increase" width="1600" height="1553" loading="lazy"></a>
+        <figcaption>Simulated temperature increase of 12°C on the same cell.</figcaption>
+      </figure>
+    </div>
+    <p class="case-note">This is an educational prototype using laboratory data from individual cells. It detects unusual cycles and does not predict remaining useful life.</p>
+  </section>
+
+  <nav class="case-bottom" aria-label="More projects">
+    <a href="../index.html#projects">← Back to all projects</a>
+    <a href="smart-lock.html">Next: Finapi smart motorcycle disc lock →</a>
+  </nav>
+</main>
+<script src="../projects.js"></script>
+</body>
+</html>

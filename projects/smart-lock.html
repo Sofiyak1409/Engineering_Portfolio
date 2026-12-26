@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Finapi Smart Motorcycle Disc Lock — Sofiya Kittur</title>
+<meta name="description" content="Finapi is a Bluetooth-enabled motorcycle disc lock with custom firmware, a custom PCB and a Flutter app.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Outfit:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../projects.css">
+</head>
+<body>
+<header class="case-nav">
+  <a href="../index.html#projects">← All projects</a>
+  <a href="../index.html" class="case-logo">Sofiya Kittur</a>
+  <a href="../index.html#contact">Contact</a>
+</header>
+
+<main class="case">
+  <section class="case-hero">
+    <div>
+      <div class="card-brand"><img src="../assets/smart-lock/finapi-icon.webp" alt="Finapi app icon" width="48" height="48"><p class="kicker">EMBEDDED SYSTEMS · FLUTTER · 2026</p></div>
+      <h1>Finapi smart motorcycle disc lock</h1>
+      <p class="case-lead">A motorized disc lock that you control from your phone over Bluetooth Low Energy. The prototype combines a Flutter app, nRF52840 firmware and a custom PCB, bringing the electronics, mechanical design and mobile interface together.</p>
+      <div class="case-actions">
+        <a class="btn btn-yellow" href="https://github.com/Sofiyak1409/finapi-app" target="_blank" rel="noopener">View Flutter code ↗</a>
+        <a class="btn btn-outline" href="#testing">Watch the tests ↓</a>
+      </div>
+    </div>
+    <div class="hero-photos">
+      <figure>
+        <img src="../assets/smart-lock/pcb.webp" alt="Assembled custom Finapi circuit board with connected wiring" width="576" height="640">
+        <figcaption>Assembled custom PCB</figcaption>
+      </figure>
+      <figure>
+        <img src="../assets/smart-lock/enclosure.webp" alt="White enclosure and mounting parts for the Finapi lock" width="720" height="820">
+        <figcaption>Lock enclosure and mounting parts</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <dl class="highlights">
+    <div><dt>Controller</dt><dd>nRF52840</dd></div>
+    <div><dt>Communication</dt><dd>Bluetooth LE</dd></div>
+    <div><dt>Mobile app</dt><dd>Flutter / Dart</dd></div>
+    <div><dt>Current release</dt><dd>Finapi V3</dd></div>
+  </dl>
+
+  <section class="case-section research-layout">
+    <figure>
+      <a href="../assets/gallery/lock-research.webp" target="_blank" rel="noopener">
+        <img src="../assets/gallery/lock-research.webp" alt="Lock research and development workspace with sketches, printed drawings and disassembled lock parts" width="768" height="1024" loading="lazy">
+      </a>
+      <figcaption>Research and development for the lock mechanism.</figcaption>
+    </figure>
+    <div>
+      <p class="kicker">DESIGN PROCESS</p>
+      <h2>Researching and sketching the mechanism</h2>
+      <p class="section-intro">Early research and development for the lock included studying existing locking mechanisms, sketching ideas by hand and working through drawings of the enclosure and its internal parts.</p>
+    </div>
+  </section>
+
+  <section class="case-section">
+    <p class="kicker">01 — SYSTEM</p>
+    <h2>How the lock works</h2>
+    <p class="section-intro">The phone communicates directly with the lock, so locking and unlocking work without Wi-Fi or an internet connection. Limit switches tell the controller when the mechanism reaches either end position.</p>
+    <ol class="flow flow-4">
+      <li><strong>Flutter app</strong><span>Sends lock, unlock and stop commands</span></li>
+      <li><strong>nRF52840</strong><span>Checks commands and runs the firmware state machine</span></li>
+      <li><strong>DRV8833 + motor</strong><span>Drives the locking mechanism in either direction</span></li>
+      <li><strong>Limit switches</strong><span>Confirm locked or unlocked position</span></li>
+    </ol>
+    <p class="flow-return">↳ The controller sends the resulting status back to the app through BLE notifications.</p>
+
+    <div class="spec-wrap">
+      <table class="specs">
+        <caption>Finapi V3 specifications</caption>
+        <tbody>
+          <tr><th scope="row">Microcontroller</th><td>nRF52840, programmed in Embedded C/C++</td></tr>
+          <tr><th scope="row">Wireless interface</th><td>Custom BLE GATT service with separate command and status characteristics</td></tr>
+          <tr><th scope="row">Actuation</th><td>DRV8833 motor driver and geared DC motor moving a rack mechanism</td></tr>
+          <tr><th scope="row">Position sensing</th><td>Two limit switches for the locked and unlocked positions</td></tr>
+          <tr><th scope="row">Motion sensing</th><td>MPU6050 accelerometer, connected over I²C for vibration diagnostics</td></tr>
+          <tr><th scope="row">User feedback</th><td>Red and green LEDs, buzzer, and live status in the mobile app</td></tr>
+          <tr><th scope="row">V3 motor timeouts</th><td>2 seconds for locking; 7 seconds for unlocking</td></tr>
+          <tr><th scope="row">Electronics</th><td>Custom PCB integrating the controller, motor driver and indicators</td></tr>
+          <tr><th scope="row">Build and testing</th><td>Git, GitHub, Codemagic and Sideloadly</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="case-section" id="flutter">
+    <p class="kicker">02 — FLUTTER DEVELOPMENT</p>
+    <h2>Building and releasing the Finapi app</h2>
+    <p class="section-intro">I built Finapi in Flutter and Dart and iterated through several versions, moving from basic Bluetooth commands to a branded iPhone app with live hardware feedback and PIN-protected locking.</p>
+
+    <div class="app-layout">
+      <div class="phone-gallery">
+        <figure>
+          <a href="../assets/smart-lock/app-connect.webp" target="_blank" rel="noopener"><img src="../assets/smart-lock/app-connect.webp" alt="Finapi V3 iPhone app showing the Bluetooth connection screen" width="590" height="1280" loading="lazy"></a>
+          <figcaption>Connecting to the lock</figcaption>
+        </figure>
+        <figure>
+          <a href="../assets/smart-lock/app-controls.webp" target="_blank" rel="noopener"><img src="../assets/smart-lock/app-controls.webp" alt="Finapi V3 iPhone app showing lock controls, emergency stop and diagnostics" width="590" height="1280" loading="lazy"></a>
+          <figcaption>Controls and diagnostics</figcaption>
+        </figure>
+      </div>
+      <div class="stack">
+        <article class="detail">
+          <h3>Bluetooth communication</h3>
+          <p>Using Flutter Blue Plus, the app scans for the lock, connects, and discovers its custom GATT service. It writes commands to one characteristic and listens for status notifications on another. A status read every 900 ms backs up the notifications.</p>
+          <p>The displayed lock state comes from the hardware itself. Sending a command successfully only means the controller received it; the app waits for the limit-switch-based status before showing the lock as locked or unlocked.</p>
+        </article>
+        <article class="detail">
+          <h3>Interface and controls</h3>
+          <p>The responsive interface shows connection and lock status, with distinct messages for movement, disconnection and failures. Locking requires a confirmation followed by a four-digit PIN. Controls are disabled while disconnected or moving, while the emergency stop remains available whenever the device is connected.</p>
+        </article>
+        <article class="detail">
+          <h3>Getting the app onto an iPhone</h3>
+          <p>I developed the app on Windows and used Codemagic's cloud Mac environment to build it for iOS. To run successive versions on a physical iPhone without publishing through the App Store, I installed the builds directly using <strong>Sideloadly</strong>. This let me test each version with the actual lock and refine the app and firmware together.</p>
+        </article>
+      </div>
+    </div>
+
+    <h3 class="subhead">From code to iPhone</h3>
+    <ol class="flow flow-4">
+      <li><strong>Git + GitHub</strong><span>Version changes to the Flutter app</span></li>
+      <li><strong>Codemagic checks</strong><span>Install dependencies, analyze code and run tests</span></li>
+      <li><strong>iOS build</strong><span>Build the native release application</span></li>
+      <li><strong>Sideloadly</strong><span>Install on an iPhone and test with the hardware</span></li>
+    </ol>
+
+    <h3 class="subhead">Development iterations</h3>
+    <ol class="timeline">
+      <li>
+        <span class="timeline-label">EARLY PROTOTYPE</span>
+        <div><h3>ESP32 and Wi-Fi</h3><p>The first hardware prototype used an ESP32, Wi-Fi and Blynk. I later moved to an nRF52840 and direct Bluetooth communication to remove the need for a hotspot or router.</p></div>
+      </li>
+      <li>
+        <span class="timeline-label">FINAPI V1</span>
+        <div><h3>First Flutter BLE controls</h3><p>The first Finapi app sent lock and unlock commands over Bluetooth. It reported that a command had been sent, which led to adding feedback from the hardware in the next version.</p></div>
+      </li>
+      <li>
+        <span class="timeline-label">FINAPI V2</span>
+        <div><h3>Live feedback and native iOS</h3><p>Added live status from the PCB and prepared the app for native iOS builds. I then set up and debugged the Codemagic workflow and iOS configuration to produce installable builds.</p></div>
+      </li>
+      <li>
+        <span class="timeline-label">FINAPI V3</span>
+        <div><h3>Confirmation, PIN and diagnostics</h3><p>Added lock confirmation, PIN verification, periodic status checks and a diagnostics panel. The matching firmware added motion monitoring and handling for incorrect PIN attempts.</p></div>
+      </li>
+    </ol>
+  </section>
+
+  <section class="case-section" id="testing">
+    <p class="kicker">03 — TESTING</p>
+    <h2>Testing the prototype</h2>
+    <div class="video-grid">
+      <figure class="video-card">
+        <video controls playsinline preload="metadata" poster="../assets/smart-lock/finapi-pin-test-poster.webp" aria-label="Finapi test showing PIN locking, a failure condition and successful unlocking">
+          <source src="../assets/smart-lock/finapi-pin-test.mp4" type="video/mp4">
+          Your browser does not support embedded video.
+        </video>
+        <figcaption><strong>PIN locking, failure test and unlocking.</strong> The phone requests a PIN to lock. The test shows the app reporting a failure condition, followed by a successful unlock.</figcaption>
+      </figure>
+      <figure class="video-card video-v1">
+        <video controls playsinline preload="metadata" poster="../assets/smart-lock/finapi-v1-poster.webp" aria-label="Working demonstration of the first version of Finapi">
+          <source src="../assets/smart-lock/finapi-v1.mp4" type="video/mp4">
+          Your browser does not support embedded video.
+        </video>
+        <figcaption><strong>Version 1 working demonstration.</strong> This earlier version had a simpler interface with minimal graphics. It shows the Flutter app running in a browser and controlling the lock hardware over Bluetooth.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="case-section">
+    <p class="kicker">04 — FIRMWARE AND FAULT HANDLING</p>
+    <h2>Stopping the motor when something goes wrong</h2>
+    <div class="detail-grid">
+      <article class="detail">
+        <h3>Timeouts and sensor checks</h3>
+        <p>The motor stops when the expected limit switch is reached. If that switch isn't reached before the timeout, the firmware stops the motor and reports a failure. A locking timeout also triggers a buzzer and warning light. If both limit switches are active at once, the firmware treats it as a fault.</p>
+      </article>
+      <article class="detail">
+        <h3>Stop and disconnect behavior</h3>
+        <p>The emergency stop takes priority over queued commands. Losing the Bluetooth connection also stops the motor. Three incorrect PIN attempts temporarily block further locking attempts for 30 seconds.</p>
+      </article>
+      <article class="detail">
+        <h3>Vibration monitoring</h3>
+        <p>The MPU6050 calibrates at startup and reports vibration to the serial monitor. Sampling pauses during motor movement so the firmware can prioritize the limit switches.</p>
+      </article>
+    </div>
+    <p class="case-note">Finapi V3 is a prototype tested on a stationary, off-wheel rig. A wheel-motion interlock has not yet been installed.</p>
+  </section>
+
+  <nav class="case-bottom" aria-label="More projects">
+    <a href="../index.html#projects">← Back to all projects</a>
+    <a href="battery-monitor.html">Next: EV Battery Health and Fault Monitor →</a>
+  </nav>
+</main>
+<script src="../projects.js"></script>
+</body>
+</html>

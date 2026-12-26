@@ -53,3 +53,33 @@ if (REDUCED) {
 
   revealTargets.forEach(el => io.observe(el));
 }
+
+// Match the navigation to the light-colored 3D hero.
+const heroSection = document.getElementById('hero');
+if (heroSection) {
+  const updateHeroNav = () => {
+    const bottom = heroSection.getBoundingClientRect().bottom;
+    document.body.classList.toggle('hero-at-top', bottom > 85);
+  };
+  window.addEventListener('scroll', updateHeroNav, { passive: true });
+  window.addEventListener('resize', updateHeroNav);
+  updateHeroNav();
+}
+
+// Tilt the hero slightly as the visitor scrolls into the rest of the portfolio.
+if (heroSection && !REDUCED) {
+  let scrollFrame = 0;
+  const updateHeroTransition = () => {
+    scrollFrame = 0;
+    const progress = Math.min(1, Math.max(0, window.scrollY / heroSection.offsetHeight));
+    if (progress === 0) {
+      heroSection.style.transform = '';
+    } else {
+      heroSection.style.transformOrigin = 'center top';
+      heroSection.style.transform = `perspective(1600px) rotateX(${progress * 5}deg) scale(${1 - progress * .025})`;
+    }
+  };
+  window.addEventListener('scroll', () => {
+    if (!scrollFrame) scrollFrame = requestAnimationFrame(updateHeroTransition);
+  }, { passive: true });
+}

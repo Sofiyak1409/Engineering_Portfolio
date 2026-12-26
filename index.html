@@ -9,6 +9,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Outfit:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="projects.css">
+<link rel="stylesheet" href="hero3d.css">
 </head>
 <body>
 
@@ -74,7 +76,7 @@
     <div class="hero-meta">
       <span class="chip">📍 Hubli, India</span>
       <span class="chip">🎓 B.Tech '27, KLE Tech</span>
-      <span class="chip">🤖 open to internships</span>
+      <span class="chip">🤖 seeking a six-month internship from January 2027</span>
     </div>
     <div class="hero-actions">
       <a href="Sofiya_Kittur_Resume.pdf" class="btn btn-yellow" target="_blank" rel="noopener">Grab my resume</a>
@@ -82,7 +84,8 @@
     </div>
   </div>
 
-  <div class="hero-scene">
+  <div class="hero-scene" id="hero3d" role="img" aria-label="Interactive 3D scene of Sofiya working at a desk with two monitors, a robotic arm and a small robot">
+    <div class="hero3d-original">
     <svg viewBox="150 -95 620 640" xmlns="http://www.w3.org/2000/svg" class="desk-svg" role="img" aria-label="Isometric illustration of Sofiya at her desk with two monitors, a notice board, a floating shelf, a badminton racket and a plant"><defs>
 <linearGradient id="rugA" x1="0" y1="0" x2="0.6" y2="1"><stop offset="0%" stop-color="#FFC72C"/><stop offset="100%" stop-color="#E09B15"/></linearGradient>
 <linearGradient id="rugB" x1="0" y1="0" x2="0.6" y2="1"><stop offset="0%" stop-color="#FFD75E"/><stop offset="100%" stop-color="#F0B32A"/></linearGradient>
@@ -161,6 +164,7 @@
 <path d="M517.2,411.2 q32,-44 14,-78 q-28,40 -14,78z" fill="#4FAE8C"/>
 <path d="M517.2,411.2 q-4,-52 16,-70 q-4,44 -16,70z" fill="#5CC39C"/>
 </svg>
+    </div>
   </div>
 </section>
 
@@ -199,6 +203,40 @@
   <p class="kicker">01 — PROJECTS</p>
   <h2>Stuff I've actually built</h2>
   <div class="card-grid">
+    <article class="card card-wide featured-card">
+      <a class="card-media" href="projects/smart-lock.html" tabindex="-1" aria-hidden="true">
+        <img src="assets/smart-lock/pcb.webp" alt="" width="576" height="640" loading="lazy">
+      </a>
+      <div class="card-content">
+        <div class="card-brand"><img src="assets/smart-lock/finapi-icon.webp" alt="" width="40" height="40"><span class="tag">EMBEDDED SYSTEMS · FLUTTER</span></div>
+        <h3><a href="projects/smart-lock.html">Finapi — IoT-Enabled Smart Motorcycle Disc Lock</a></h3>
+        <p class="card-org">Electromechanical prototype · 2026</p>
+        <p>A motorized disc lock controlled over Bluetooth Low Energy by a Flutter app, with custom firmware, a custom PCB and live feedback from the mechanism.</p>
+        <ul class="card-points">
+          <li><strong>nRF52840</strong> firmware integrating BLE, a DRV8833 motor driver, limit switches and an MPU6050</li>
+          <li>Flutter and Dart app with PIN verification, real-time status, emergency stop and failure alerts</li>
+          <li>Iterative iOS releases built with Codemagic and installed on an iPhone using Sideloadly</li>
+        </ul>
+        <a class="card-link" href="projects/smart-lock.html">Explore the smart lock →</a>
+      </div>
+    </article>
+    <article class="card card-wide featured-card">
+      <a class="card-media card-media-chart" href="projects/battery-monitor.html" tabindex="-1" aria-hidden="true">
+        <img src="assets/battery-monitor/capacity.svg" alt="" width="900" height="480" loading="lazy">
+      </a>
+      <div class="card-content">
+        <span class="tag">MACHINE LEARNING</span>
+        <h3><a href="projects/battery-monitor.html">EV Battery Health and Fault Monitor</a></h3>
+        <p class="card-org">Battery telemetry · 2026</p>
+        <p>An anomaly detection model and interactive dashboard that track battery degradation and distinguish isolated spikes from persistent faults.</p>
+        <ul class="card-points">
+          <li>Isolation Forest trained on NASA battery data across <strong>636 discharge cycles</strong></li>
+          <li><strong>2.226 ms</strong> median ONNX inference latency on the demo CPU</li>
+          <li>Four-state fault detection with temperature and voltage checks</li>
+        </ul>
+        <a class="card-link" href="projects/battery-monitor.html">Explore the battery monitor →</a>
+      </div>
+    </article>
     <article class="card card-wide">
       <span class="tag">FLAGSHIP · COMPUTER VISION</span>
       <h3>Vision-Based Multi-SKU Production Monitoring</h3>
@@ -211,23 +249,44 @@
         <li>Benchmarked against Keyence, Cognex &amp; SICK; authored a TRL 4→6 roadmap</li>
       </ul>
     </article>
-    <article class="card">
-      <span class="tag">ELECTROMECHANICAL</span>
-      <h3>Patent-Pending Smart Lock</h3>
-      <p class="card-org">College Project · Selected for E CO Op</p>
-      <p>Disc-brake locking mechanism, GPS tracking, Bluetooth app control and an alarm that goes off if someone disturbs the bike. Concept to working prototype.</p>
-    </article>
-    <article class="card">
+    <article class="card" id="water-level">
       <span class="tag">CONTROL SYSTEMS</span>
       <h3>Automated Water Level Control</h3>
-      <p class="card-org">Hosmani Neutraceuticals</p>
-      <p>Valve actuation for automated water-level regulation on algae farm ponds, with salinity and temperature sensors and an HMI for operators.</p>
+      <p class="card-org">Hosmani Nutraceuticals Pvt. Ltd. · Oct 2025 – Jan 2026</p>
+      <p>Automated algae pond valve operation using actuators and sensors, and developed an HMI for real-time monitoring and fault diagnostics.</p>
+      <ul class="card-points">
+        <li>Completed Phase 1 of the automated water level control and monitoring system as part of a five-student team</li>
+        <li>Installed the system on one pond at the Hosmani plant in Hubballi</li>
+      </ul>
+      <a class="card-link" href="assets/gallery/hosmani-certificate.webp" target="_blank" rel="noopener">View certificate of completion ↗</a>
     </article>
     <article class="card">
       <span class="tag">EMBEDDED / IOT</span>
       <h3>Temperature Monitoring System</h3>
       <p class="card-org">Academic Project</p>
       <p>Microcontroller-based monitoring with cloud storage for real-time and historical analysis.</p>
+    </article>
+    <article class="card media-card">
+      <figure class="gallery-figure">
+        <video controls playsinline preload="none" poster="assets/gallery/line-following-poster.webp" aria-label="ROS lab simulation of a line-following robot">
+          <source src="assets/gallery/line-following.mp4" type="video/mp4">
+        </video>
+      </figure>
+      <span class="tag">ROBOTICS · ROS LAB</span>
+      <h3>Line-Following Robot Simulation</h3>
+      <p class="card-org">ROS Lab · Gazebo</p>
+      <p>Simulated a mobile robot that follows a white line around a track in Gazebo. The simulation shows the robot's camera view alongside the track, with machine-learning predictions used to guide the robot.</p>
+    </article>
+    <article class="card media-card">
+      <figure class="gallery-figure">
+        <video controls playsinline preload="none" poster="assets/gallery/human-safety-poster.webp" aria-label="Robot human safety simulation showing the robot slowing down and stopping">
+          <source src="assets/gallery/human-safety.mp4" type="video/mp4">
+        </video>
+      </figure>
+      <span class="tag">ROBOTICS · INDUSTRIAL SAFETY</span>
+      <h3>Human Safety Zones for a Robot Arm</h3>
+      <p class="card-org">Team project · ABB RobotStudio · MATLAB</p>
+      <p>A team simulation of a robot arm that slows down when a person approaches and stops when the person enters the inner safety zone. The video shows the safety zones visualized in MATLAB.</p>
     </article>
     <article class="card">
       <span class="tag">FREELANCE</span>
@@ -246,14 +305,19 @@
     <article class="exp">
       <div class="exp-when">DEC 2025 — MAR 2026</div>
       <div class="exp-body">
-        <h3>Automation &amp; Tech Lead</h3>
+        <h3>Automation and Tech Intern</h3>
         <p class="card-org">Ravtor Mobility Pvt. Ltd.</p>
         <ul class="card-points">
-          <li>Led R&amp;D on EV bike architecture, battery systems and motor tech</li>
-          <li>Engineered a patent-pending electromechanical smart lock from concept to prototype</li>
-          <li>Designed a GPS-based tracking module for real-time vehicle location monitoring</li>
-          <li>Built a mobile app interface for IoT-based lock control — remote lock/unlock and device connectivity</li>
+          <li>Developed a working GPS-tracked vehicle lock integrating actuators, sensors, GPS hardware and a mobile application for remote control</li>
+          <li>Conducted iterative prototype testing, troubleshooting and fault diagnosis to improve operational reliability</li>
+          <li>Evaluated motor and battery technologies for an EV motorcycle prototype</li>
         </ul>
+        <figure class="gallery-figure internship-media">
+          <video controls playsinline preload="none" poster="assets/gallery/internship-cad-poster.webp" aria-label="CAD model of a two-wheeler frame during my internship">
+            <source src="assets/gallery/internship-cad.mp4" type="video/mp4">
+          </video>
+          <figcaption>Working on a CAD model of a two-wheeler frame during my internship.</figcaption>
+        </figure>
       </div>
     </article>
     <article class="exp">
@@ -262,8 +326,8 @@
         <h3>Intern</h3>
         <p class="card-org">Synart Automation Pvt. Ltd.</p>
         <ul class="card-points">
-          <li>Designed a drone PCB end-to-end — component selection through board layout</li>
-          <li>Supported testing and prototyping across the product pipeline</li>
+          <li>Designed and tested a drone PCB — component selection, board layout, assembly and debugging</li>
+          <li>Supported electronics product development through prototyping, functional testing and fault reporting</li>
         </ul>
       </div>
     </article>
@@ -272,24 +336,24 @@
   <h2 class="skills-head">What I work with</h2>
   <div class="skills">
     <div class="skill-group">
-      <h4>Robotics</h4>
-      <p>ROS2 · Gazebo · Control Systems · Robot Mechanics</p>
+      <h4>Embedded Systems</h4>
+      <p>Embedded C/C++ · PCB Design · Arduino · ESP32 · Raspberry Pi · nRF52840 · BLE · Sensor Integration</p>
     </div>
     <div class="skill-group">
-      <h4>Computer Vision</h4>
-      <p>Detection · Tracking · ByteTrack · Custom dataset training</p>
+      <h4>Robotics and Software</h4>
+      <p>ROS2 · Gazebo · Python · C++ · Flutter · Dart</p>
     </div>
     <div class="skill-group">
-      <h4>Code</h4>
-      <p>Python · C++ · HTML</p>
+      <h4>AI and Computer Vision</h4>
+      <p>YOLOv8 · ByteTrack · Pandas · scikit-learn · Isolation Forest · ONNX Runtime</p>
     </div>
     <div class="skill-group">
-      <h4>Embedded</h4>
-      <p>Arduino · ESP32 · Raspberry Pi · Sensor integration</p>
+      <h4>Mechanical Design and Testing</h4>
+      <p>SolidWorks · AutoCAD · Mechanism Design · Electromechanical Assembly · Prototype Testing · Troubleshooting</p>
     </div>
     <div class="skill-group">
-      <h4>CAD</h4>
-      <p>SolidWorks · AutoCAD</p>
+      <h4>Development Tools</h4>
+      <p>Git · GitHub · Codemagic</p>
     </div>
   </div>
   <p class="honest-note">Being straight with you: my ROS2 and Gazebo come from coursework and projects, not production deployment yet. I'm actively closing that gap — it just felt weird to pretend otherwise.</p>
@@ -304,7 +368,7 @@
     <div class="rec">
       <span class="rec-year">2026</span>
       <h3>E CO Op Selection</h3>
-      <p>My electromechanical smart lock was selected by the college's E CO Op program for further development toward a marketable product or patent filing.</p>
+      <p>My electromechanical smart lock was selected by the college's E CO Op program for further development toward a marketable product.</p>
     </div>
     <div class="rec">
       <span class="rec-year">2026</span>
@@ -378,13 +442,13 @@
   <h2>Let's build something</h2>
   <p class="contact-lead">Open to robotics &amp; automation internships. My inbox is refreshingly empty of spam, so you'll definitely get through.</p>
   <div class="contact-grid">
-    <a href="mailto:05sofiyakit@gmail.com" class="contact-item">
+    <a href="mailto:sofiyakittur14@gmail.com" class="contact-item">
       <span class="ci-label">EMAIL</span>
-      <span class="ci-value">05sofiyakit@gmail.com</span>
+      <span class="ci-value">sofiyakittur14@gmail.com</span>
     </a>
-    <a href="tel:+919019084437" class="contact-item">
+    <a href="tel:+917795166006" class="contact-item">
       <span class="ci-label">PHONE</span>
-      <span class="ci-value">+91 90190 84437</span>
+      <span class="ci-value">+91 77951 66006</span>
     </a>
     <a href="https://www.linkedin.com/in/sofiya-kittur" target="_blank" rel="noopener" class="contact-item">
       <span class="ci-label">LINKEDIN</span>
@@ -403,6 +467,9 @@
 
 </main>
 
+<script src="assets/vendor/three.min.js"></script>
+<script src="hero3d.js"></script>
 <script src="script.js"></script>
+<script src="projects.js"></script>
 </body>
 </html>
