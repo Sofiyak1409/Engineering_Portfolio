@@ -213,3 +213,18 @@ a:focus-visible, video:focus-visible { outline: 3px solid var(--yellow); outline
 .research-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 2.5rem; align-items: center; }
 .research-layout img { display: block; width: 100%; height: auto; max-height: 620px; object-fit: contain; border-radius: 16px; background: var(--navy-deep); }
 @media (max-width: 940px) { .research-layout { grid-template-columns: 1fr; } }
+
+/* Vision monitoring project */
+#vision-monitoring .card-media { height: auto; }
+#vision-monitoring .card-media img { height: auto; }
+.vision-demo { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 2rem; align-items: center; }
+.vision-cad { display: grid; grid-template-columns: minmax(0, 2.52fr) minmax(0, 1fr); gap: 1.5rem; align-items: start; margin-top: 1.8rem; }
+.vision-cad img { display: block; width: 100%; height: auto; object-fit: contain; border-radius: 16px; }
+
+#deployment .two-col .spec-wrap { margin-top: 0; }
+#deployment .specs th { width: 43%; }
+@media (max-width: 940px) {
+  .vision-demo, .vision-cad { grid-template-columns: 1fr; }
+  .vision-demo .video-card { max-width: none; }
+  .vision-cad figure:last-child { max-width: 420px; width: 100%; justify-self: center; }
+}

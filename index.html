@@ -237,17 +237,24 @@
         <a class="card-link" href="projects/battery-monitor.html">Explore the battery monitor →</a>
       </div>
     </article>
-    <article class="card card-wide">
-      <span class="tag">FLAGSHIP · COMPUTER VISION</span>
-      <h3>Vision-Based Multi-SKU Production Monitoring</h3>
-      <p class="card-org">Aequs Ltd. · 2026</p>
-      <p>A single-camera pipeline — detect → classify → track → count → monitor — that turns products moving on a conveyor into real-time, SKU-wise production data.</p>
-      <ul class="card-points">
-        <li>Custom 12,749-image, 7-SKU dataset · <strong>99.49% mAP@50</strong></li>
-        <li>ByteTrack for tracking, virtual line-crossing for counting</li>
-        <li>20 stakeholder interviews across 4 segments to validate the use case</li>
-        <li>Benchmarked against Keyence, Cognex &amp; SICK; authored a TRL 4→6 roadmap</li>
-      </ul>
+    <article class="card card-wide featured-card" id="vision-monitoring">
+      <a class="card-media card-media-chart" href="projects/vision-monitoring.html" tabindex="-1" aria-hidden="true">
+        <img src="assets/vision-monitoring/conveyor-model.webp" alt="" width="1487" height="767" loading="lazy">
+      </a>
+      <div class="card-content">
+        <span class="tag">FLAGSHIP · COMPUTER VISION</span>
+        <h3><a href="projects/vision-monitoring.html">Vision-Based Multi-SKU Production Monitoring</a></h3>
+        <p class="card-org">Aequs Ltd. · 2026</p>
+        <p>A single-camera pipeline that turns products moving on a conveyor into real-time, SKU-wise production data.</p>
+        <ul class="card-points">
+          <li>Latest update: successfully implemented for <strong>5 more SKUs</strong> using polygon annotation, with classification and segmentation models to identify each SKU and its diameter</li>
+          <li>YOLOv8n running on <strong>NVIDIA Jetson AGX Xavier</strong>, with ByteTrack tracking and virtual line-crossing counting</li>
+          <li>Initial custom 12,749-image, 7-SKU dataset · <strong>99.49% mAP@50</strong></li>
+          <li>20 stakeholder interviews across 4 segments to validate the use case</li>
+          <li>Benchmarked against Keyence, Cognex &amp; SICK; authored a TRL 4→6 roadmap</li>
+        </ul>
+        <a class="card-link" href="projects/vision-monitoring.html">Explore the vision system →</a>
+      </div>
     </article>
     <article class="card" id="water-level">
       <span class="tag">CONTROL SYSTEMS</span>

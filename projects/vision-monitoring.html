@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vision-Based Multi-SKU Production Monitoring — Sofiya Kittur</title>
+<meta name="description" content="Computer vision system for Aequs Ltd. that classifies and segments products, identifies their diameters, and counts production on an NVIDIA Jetson AGX Xavier.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@12..96,400;12..96,600;12..96,800&family=Outfit:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../projects.css">
+</head>
+<body>
+<header class="case-nav">
+  <a href="../index.html#projects">← All projects</a>
+  <a href="../index.html" class="case-logo">Sofiya Kittur</a>
+  <a href="../index.html#contact">Contact</a>
+</header>
+
+<main class="case">
+  <section class="case-hero case-hero-single">
+    <div>
+      <p class="kicker">FLAGSHIP · COMPUTER VISION · AEQUS LTD. · 2026</p>
+      <h1>Vision-Based Multi-SKU Production Monitoring</h1>
+      <p class="case-lead">A single-camera system that turns products moving on a conveyor into real-time, SKU-wise production data. The latest version uses polygon annotations and separate classification and segmentation models to identify each SKU and its diameter, and runs on an NVIDIA Jetson AGX Xavier.</p>
+      <div class="case-actions">
+        <a class="btn btn-yellow" href="#latest">See the latest update ↓</a>
+      </div>
+    </div>
+  </section>
+
+  <dl class="highlights">
+    <div><dt>Latest implementation</dt><dd>5 more SKUs</dd></div>
+    <div><dt>AI model</dt><dd>YOLOv8n</dd></div>
+    <div><dt>Edge device</dt><dd>Jetson AGX Xavier</dd></div>
+    <div><dt>Counting</dt><dd>Virtual line crossing</dd></div>
+  </dl>
+
+  <section class="case-section" id="latest">
+    <p class="kicker">01 — LATEST UPDATE</p>
+    <h2>Identifying the SKU and its diameter</h2>
+    <div class="vision-demo">
+      <figure class="video-card">
+        <video controls playsinline preload="metadata" poster="../assets/vision-monitoring/five-sku-demo-poster.webp" width="848" height="478" aria-label="Demonstration of the updated system detecting, segmenting and counting products">
+          <source src="../assets/vision-monitoring/five-sku-demo.mp4" type="video/mp4">
+          Your browser does not support embedded video.
+        </video>
+        <figcaption>Live demonstration of the updated system. The dashboard shows separate counts for five SKU and diameter categories.</figcaption>
+      </figure>
+      <div class="prose">
+        <p>We successfully implemented the system for the next five SKUs. This time, we used polygon annotation to trace the outlines of the products and trained both a classification model and a segmentation model.</p>
+        <p>Together, the models identify the particular SKU and its respective diameter. ByteTrack follows each product across frames, and the system counts it when it crosses a virtual line.</p>
+      </div>
+    </div>
+    <ol class="flow flow-5">
+      <li><strong>Annotate</strong><span>Trace product outlines with polygon annotations</span></li>
+      <li><strong>Classify</strong><span>Run the trained classification model</span></li>
+      <li><strong>Segment</strong><span>Run the trained segmentation model</span></li>
+      <li><strong>Track</strong><span>Follow each product across frames with ByteTrack</span></li>
+      <li><strong>Count</strong><span>Record each product crossing the virtual line</span></li>
+    </ol>
+  </section>
+
+  <section class="case-section" id="deployment">
+    <p class="kicker">02 — EDGE DEPLOYMENT</p>
+    <h2>Running on NVIDIA Jetson AGX Xavier</h2>
+    <p class="section-intro">Hardware and software configuration for the updated vision system.</p>
+    <div class="two-col">
+      <div class="spec-wrap">
+        <table class="specs">
+          <caption>Edge device and operating system</caption>
+          <tbody>
+            <tr><th scope="row">Edge device</th><td>NVIDIA Jetson AGX Xavier</td></tr>
+            <tr><th scope="row">Operating system</th><td>Ubuntu 20.04</td></tr>
+            <tr><th scope="row">JetPack</th><td>5.1.7</td></tr>
+            <tr><th scope="row">Jetson Linux / L4T</th><td>R35.6.5</td></tr>
+            <tr><th scope="row">CUDA</th><td>12.8</td></tr>
+            <tr><th scope="row">cuDNN</th><td>9.19.0</td></tr>
+            <tr><th scope="row">Python</th><td>3.8.10</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="spec-wrap">
+        <table class="specs">
+          <caption>Models and libraries</caption>
+          <tbody>
+            <tr><th scope="row">AI model</th><td>YOLOv8n</td></tr>
+            <tr><th scope="row">Model weights</th><td>best.pt</td></tr>
+            <tr><th scope="row">Annotation</th><td>Polygon annotation</td></tr>
+            <tr><th scope="row">Trained models</th><td>Classification and segmentation</td></tr>
+            <tr><th scope="row">Object tracking</th><td>ByteTrack</td></tr>
+            <tr><th scope="row">Counting method</th><td>Virtual line crossing</td></tr>
+            <tr><th scope="row">PyTorch</th><td>2.11.0+cu128</td></tr>
+            <tr><th scope="row">Ultralytics</th><td>8.3.0</td></tr>
+            <tr><th scope="row">OpenCV</th><td>4.12.0-dev</td></tr>
+            <tr><th scope="row">NumPy</th><td>1.24.4</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="case-section" id="design">
+    <p class="kicker">03 — MECHANICAL DESIGN</p>
+    <h2>Conveyor and camera mounting</h2>
+    <div class="vision-cad">
+      <figure>
+        <a href="../assets/vision-monitoring/conveyor-model.webp" target="_blank" rel="noopener"><img src="../assets/vision-monitoring/conveyor-model.webp" alt="3D model of a green conveyor carrying four products beneath a mounting frame" width="1487" height="767" loading="lazy"></a>
+        <figcaption><strong>3D conveyor model</strong> — Products moving along the conveyor beneath the frame that spans the belt.</figcaption>
+      </figure>
+      <figure>
+        <a href="../assets/vision-monitoring/subsystem-3.webp" target="_blank" rel="noopener"><img src="../assets/vision-monitoring/subsystem-3.webp" alt="3D model of Subsystem 3, an adjustable camera housing mounted inside a bracket" width="603" height="783" loading="lazy"></a>
+        <figcaption><strong>Subsystem 3</strong> — Camera housing mounted on a pivoting bracket.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="case-section" id="initial">
+    <p class="kicker">04 — INITIAL SYSTEM</p>
+    <h2>Building and validating the first version</h2>
+    <div class="two-col">
+      <div class="prose">
+        <p>The initial single-camera pipeline detected, classified, tracked, counted and monitored products on the conveyor. I built a custom dataset of 12,749 images across seven SKUs and used YOLOv8 with ByteTrack to count products as they crossed a virtual line.</p>
+        <p>I conducted 20 stakeholder interviews across four industry segments to validate the use case, benchmarked the system against Keyence, Cognex and SICK, and authored a roadmap from TRL 4 to TRL 6.</p>
+      </div>
+      <div class="spec-wrap">
+        <table class="specs">
+          <caption>Initial model results</caption>
+          <tbody>
+            <tr><th scope="row">Dataset</th><td>12,749 images, 7 SKUs</td></tr>
+            <tr><th scope="row">mAP@50</th><td>99.49%</td></tr>
+            <tr><th scope="row">Precision</th><td>99.56%</td></tr>
+            <tr><th scope="row">Recall</th><td>99.57%</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <figure class="wide-figure">
+      <a href="../assets/vision-monitoring/production-dashboard.webp" target="_blank" rel="noopener"><img src="../assets/vision-monitoring/production-dashboard.webp" alt="Production count dashboard detecting cookware on a conveyor, with a virtual counting line and counts for each SKU" width="1024" height="575" loading="lazy"></a>
+      <figcaption>Production count dashboard detecting and tracking cookware, with individual SKU counts, production rates and a detection log.</figcaption>
+    </figure>
+  </section>
+
+  <nav class="case-bottom" aria-label="More projects">
+    <a href="../index.html#projects">← Back to all projects</a>
+    <a href="smart-lock.html">Next: Finapi smart motorcycle disc lock →</a>
+  </nav>
+</main>
+<script src="../projects.js"></script>
+</body>
+</html>
